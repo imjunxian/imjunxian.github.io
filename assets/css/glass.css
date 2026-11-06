@@ -561,3 +561,15 @@ h1.code-headline {
 .orbit-webgl-ready .orb-core>span {opacity: 0;}
 .orbit-webgl-ready .orb-core::after,.orbit-webgl-ready .orbit-pulse {display: none;}
 @media print {.orbit-canvas {display: none;}}
+
+/* Matching groups create a continuous banner with no gap at the loop boundary. */
+.chapter-strip {justify-content: flex-start; gap: 0; padding-inline: 0;}
+.chapter-marquee {display: flex; width: max-content; flex-shrink: 0; animation: chapter-banner 28s linear infinite;}
+.chapter-group {display: flex; flex-shrink: 0; align-items: center; justify-content: space-around; gap: clamp(24px,4vw,64px); min-width: 100vw; padding-inline: clamp(12px,2vw,32px); white-space: nowrap;}
+.chapter-strip:hover .chapter-marquee {animation-play-state: paused;}
+@keyframes chapter-banner {to {transform: translateX(-50%);}}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-marquee {width: 100%; transform: none;}
+  .chapter-group {min-width: 0; width: 100%; flex-wrap: wrap; justify-content: center; gap: 16px;}
+  .chapter-group+ .chapter-group {display: none;}
+}
