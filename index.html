@@ -33,32 +33,99 @@
           <p class="hero-description">Engineer | AI, Software and Data</p>
           <a class="primary" href="#work">Explore my work <span>↗</span></a>
         </div>
-        <div class="orbital-scene" data-depth="0.10">
-          <div class="orbit-label" aria-hidden="true">IDEAS IN ORBIT <span>↗</span></div>
-          <div class="orbit-aura" aria-hidden="true"></div>
-          <div class="orbit-assembly">
-            <div class="orbit orbit-one" aria-hidden="true"><span class="satellite-carrier"><span class="orbit-satellite"></span></span></div>
-            <div class="orbit orbit-two" aria-hidden="true"><span class="satellite-carrier"><span class="orbit-satellite"></span></span></div>
-            <div class="orbit orbit-three" aria-hidden="true"><span class="satellite-carrier"><span class="orbit-satellite"></span></span></div>
-            <div class="orbit-reticle" aria-hidden="true"></div>
-            <button class="orb-core" type="button" aria-label="Energize the orbit" aria-pressed="false" aria-describedby="orbit-help orbit-instructions"><span class="core-grid" aria-hidden="true"></span><span class="core-monogram" aria-hidden="true">J<span class="core-x">X</span></span></button>
-            <div class="orbit-node node-one" aria-hidden="true"></div><div class="orbit-node node-two" aria-hidden="true"></div>
-            <div class="orbit-sparks" aria-hidden="true"><span>+</span><span>+</span><span>+</span></div>
-          </div>
-          <div aria-hidden="true" class="float-label label-ai" data-depth="-0.12"><span>01 / INTELLIGENCE</span><strong>AI that connects the dots.</strong><i>↗</i></div>
-          <div aria-hidden="true" class="float-label label-code" data-depth="0.12"><span>02 / ENGINEERING</span><strong>From concept to code.</strong><i>⌘</i></div>
-          <div class="orbit-controls" role="group" aria-label="Orbit modes"><button type="button" data-orbit-mode="ai" aria-pressed="true">AI</button><button type="button" data-orbit-mode="software" aria-pressed="false">Software</button><button type="button" data-orbit-mode="data" aria-pressed="false">Data</button><button type="button" class="orbit-reset" aria-label="Reset orbit view" title="Reset view">↺</button></div>
-          <span class="sr-only" id="orbit-instructions">Drag horizontally to spin and vertically to tilt. Use arrow keys when the orb is focused, or Home to reset. Click or press Space to energize.</span>
-          <span class="sr-only orbit-status" role="status" aria-live="polite"></span>
-          <div class="orbit-caption"><span id="orbit-help">DRAG TO ROTATE · CLICK TO ENERGIZE</span><span aria-hidden="true">AI × SOFTWARE × DATA</span></div>
+        <div class="lanyard-scene" aria-label="Interactive JaX logo lanyard">
+          <svg class="lanyard-rope" aria-hidden="true"><path class="lanyard-rope-shadow"/><path class="lanyard-rope-band"/><path class="lanyard-rope-stitch"/></svg>
+          <button class="lanyard-card" type="button" aria-label="Drag the JaX logo card to swing it" aria-describedby="lanyard-help">
+            <span class="lanyard-clip" aria-hidden="true"><span></span></span>
+            <span class="lanyard-card-face">
+              <span class="lanyard-card-top" aria-hidden="true"><span>JaX. / ENGINEER</span><span>01</span></span>
+              <span class="lanyard-logo-panel"><img src="assets/img/jax-logo.svg" width="610" height="285" alt="JaX logo" draggable="false"></span>
+              <span class="lanyard-card-caption" aria-hidden="true"><strong>Lee Jun Xian<span>↗</span></strong><span>AI · SOFTWARE · DATA</span></span>
+            </span>
+          </button>
+          <p class="lanyard-help" id="lanyard-help">DRAG TO SWING <span>↔</span><span class="sr-only">Use arrow keys to swing, Space to nudge, and Home to reset.</span></p>
         </div>
         <div class="hero-bottom"><span>SCROLL TO EXPLORE <span class="scroll-arrow">↓</span></span><span>imjunxian.github.io | <span class="year"></span></span></div>
       </div>
     </section>
-    <div class="chapter-strip" aria-hidden="true">
+    <div class="chapter-strip skill-strip" role="region" aria-label="Technical skills">
+      <div class="skill-container">
+        <span class="skill-label"></span>
+        <div class="skill-viewport">
       <div class="chapter-marquee">
-        <div class="chapter-group"><span>ENGINEERING</span><i>✳</i><span>INTELLIGENCE</span><i>✳</i><span>CREATIVITY</span><i>✳</i><span>CURIOSITY</span><i>✳</i></div>
-        <div class="chapter-group"><span>ENGINEERING</span><i>✳</i><span>INTELLIGENCE</span><i>✳</i><span>CREATIVITY</span><i>✳</i><span>CURIOSITY</span><i>✳</i></div>
+        <div class="chapter-group" role="list" aria-label="Programming, AI, software, data and engineering skills">
+          <span class="skill-item" role="listitem" title="Python"><img src="assets/img/skills/python.svg" width="32" height="32" alt="Python" decoding="async"><span class="skill-name" aria-hidden="true">Python</span></span>
+          <span class="skill-item" role="listitem" title="TypeScript"><img src="assets/img/skills/typescript.svg" width="32" height="32" alt="TypeScript" decoding="async"><span class="skill-name" aria-hidden="true">TypeScript</span></span>
+          <span class="skill-item" role="listitem" title="JavaScript"><img src="assets/img/skills/javascript.svg" width="32" height="32" alt="JavaScript" decoding="async"><span class="skill-name" aria-hidden="true">JavaScript</span></span>
+          <span class="skill-item" role="listitem" title="C#"><img src="assets/img/skills/csharp.svg" width="32" height="32" alt="C#" decoding="async"><span class="skill-name" aria-hidden="true">C#</span></span>
+          <!-- <span class="skill-item" role="listitem" title="PHP"><img src="assets/img/skills/php.svg" width="32" height="32" alt="PHP" decoding="async"><span class="skill-name" aria-hidden="true">PHP</span></span> -->
+          <span class="skill-item" role="listitem" title="FastAPI"><img src="assets/img/skills/fastapi.svg" width="32" height="32" alt="FastAPI" decoding="async"><span class="skill-name" aria-hidden="true">FastAPI</span></span>
+          <span class="skill-item" role="listitem" title="React"><img src="assets/img/skills/react.svg" width="32" height="32" alt="React" decoding="async"><span class="skill-name" aria-hidden="true">React</span></span>
+          <span class="skill-item" role="listitem" title="Vue.js"><img src="assets/img/skills/vuejs.svg" width="32" height="32" alt="Vue.js" decoding="async"><span class="skill-name" aria-hidden="true">Vue.js</span></span>
+          <span class="skill-item" role="listitem" title=".NET"><img src="assets/img/skills/dotnet.svg" width="32" height="32" alt=".NET" decoding="async"><span class="skill-name" aria-hidden="true">.NET</span></span>
+          <span class="skill-item" role="listitem" title="Laravel"><img src="assets/img/skills/laravel.svg" width="32" height="32" alt="Laravel" decoding="async"><span class="skill-name" aria-hidden="true">Laravel</span></span>
+          <span class="skill-item" role="listitem" title="LangGraph"><img class="skill-monochrome" src="assets/img/skills/langgraph.svg" width="32" height="32" alt="LangGraph" decoding="async"><span class="skill-name" aria-hidden="true">LangGraph</span></span>
+          <span class="skill-item" role="listitem" title="Databricks"><img class="skill-monochrome" src="assets/img/skills/databricks.svg" width="32" height="32" alt="Databricks" decoding="async"><span class="skill-name" aria-hidden="true">Databricks</span></span>
+          <span class="skill-item" role="listitem" title="Anthropic"><img class="skill-monochrome" src="assets/img/skills/anthropic.svg" width="32" height="32" alt="Anthropic" decoding="async"><span class="skill-name" aria-hidden="true">Anthropic</span></span>
+          <span class="skill-item" role="listitem" title="OpenAI"><img class="skill-monochrome" src="assets/img/skills/openai.svg" width="32" height="32" alt="OpenAI" decoding="async"><span class="skill-name" aria-hidden="true">OpenAI</span></span>
+          <span class="skill-item" role="listitem" title="Gemini"><img class="skill-monochrome" src="assets/img/skills/gemini.svg" width="32" height="32" alt="Gemini" decoding="async"><span class="skill-name" aria-hidden="true">Gemini</span></span>
+          <span class="skill-item" role="listitem" title="Perplexity"><img class="skill-monochrome" src="assets/img/skills/perplexity.svg" width="32" height="32" alt="Perplexity" decoding="async"><span class="skill-name" aria-hidden="true">Perplexity</span></span>
+          <span class="skill-item" role="listitem" title="Hugging Face"><img class="skill-monochrome" src="assets/img/skills/huggingface.svg" width="32" height="32" alt="Hugging Face" decoding="async"><span class="skill-name" aria-hidden="true">Hugging Face</span></span>
+          <span class="skill-item" role="listitem" title="OpenCV"><img class="skill-monochrome" src="assets/img/skills/opencv.svg" width="32" height="32" alt="OpenCV" decoding="async"><span class="skill-name" aria-hidden="true">OpenCV</span></span>
+          <span class="skill-item" role="listitem" title="RAG"><img class="skill-monochrome" src="assets/img/skills/rag.svg" width="32" height="32" alt="RAG" decoding="async"><span class="skill-name" aria-hidden="true">RAG</span></span>
+          <!-- <span class="skill-item" role="listitem" title="Text-to-SQL"><img class="skill-monochrome" src="assets/img/skills/text-to-sql.svg" width="32" height="32" alt="Text-to-SQL" decoding="async"><span class="skill-name" aria-hidden="true">Text-to-SQL</span></span> -->
+          <span class="skill-item" role="listitem" title="MCP"><img class="skill-monochrome" src="assets/img/skills/mcp.svg" width="32" height="32" alt="MCP" decoding="async"><span class="skill-name" aria-hidden="true">MCP</span></span>
+          <span class="skill-item" role="listitem" title="Docker"><img src="assets/img/skills/docker.svg" width="32" height="32" alt="Docker" decoding="async"><span class="skill-name" aria-hidden="true">Docker</span></span>
+          <span class="skill-item" role="listitem" title="Kubernetes"><img src="assets/img/skills/kubernetes.svg" width="32" height="32" alt="Kubernetes" decoding="async"><span class="skill-name" aria-hidden="true">Kubernetes</span></span>
+          <span class="skill-item" role="listitem" title="Git"><img src="assets/img/skills/git.svg" width="32" height="32" alt="Git" decoding="async"><span class="skill-name" aria-hidden="true">Git</span></span>
+          <span class="skill-item" role="listitem" title="MySQL"><img src="assets/img/skills/mysql.svg" width="32" height="32" alt="MySQL" decoding="async"><span class="skill-name" aria-hidden="true">MySQL</span></span>
+          <span class="skill-item" role="listitem" title="MSSQL"><img src="assets/img/skills/mssql.svg" width="32" height="32" alt="MSSQL" decoding="async"><span class="skill-name" aria-hidden="true">MSSQL</span></span>
+          <span class="skill-item" role="listitem" title="PostgreSQL"><img src="assets/img/skills/postgresql.svg" width="32" height="32" alt="PostgreSQL" decoding="async"><span class="skill-name" aria-hidden="true">PostgreSQL</span></span>
+          <span class="skill-item" role="listitem" title="OracleDB"><img src="assets/img/skills/oracle-database.svg" width="32" height="32" alt="Oracle Database" decoding="async"><span class="skill-name" aria-hidden="true">Oracle Database</span></span>
+          <span class="skill-item" role="listitem" title="Redis"><img src="assets/img/skills/redis.svg" width="32" height="32" alt="Redis" decoding="async"><span class="skill-name" aria-hidden="true">Redis</span></span>
+          <span class="skill-item" role="listitem" title="ChromaDB"><img src="assets/img/skills/chromadb.svg" width="32" height="32" alt="ChromaDB" decoding="async"><span class="skill-name" aria-hidden="true">ChromaDB</span></span>
+          <span class="skill-item" role="listitem" title="Spotfire"><img src="assets/img/skills/spotfire.svg" width="32" height="32" alt="Spotfire" decoding="async"><span class="skill-name" aria-hidden="true">Spotfire</span></span>
+          <span class="skill-item" role="listitem" title="Power BI"><img src="assets/img/skills/powerbi.svg" width="32" height="32" alt="Power BI" decoding="async"><span class="skill-name" aria-hidden="true">Power BI</span></span>
+          <span class="skill-item" role="listitem" title="OR-Tools"><img src="assets/img/skills/or-tools.png" width="32" height="32" alt="Google OR-Tools / CP-SAT" decoding="async"><span class="skill-name" aria-hidden="true">Google OR-Tools / CP-SAT</span></span>
+        </div>
+        <div class="chapter-group" aria-hidden="true">
+          <span class="skill-item" title="Python"><img src="assets/img/skills/python.svg" width="32" height="32" alt="Python" decoding="async"><span class="skill-name" aria-hidden="true">Python</span></span>
+          <span class="skill-item" title="TypeScript"><img src="assets/img/skills/typescript.svg" width="32" height="32" alt="TypeScript" decoding="async"><span class="skill-name" aria-hidden="true">TypeScript</span></span>
+          <span class="skill-item" title="JavaScript"><img src="assets/img/skills/javascript.svg" width="32" height="32" alt="JavaScript" decoding="async"><span class="skill-name" aria-hidden="true">JavaScript</span></span>
+          <span class="skill-item" title="C#"><img src="assets/img/skills/csharp.svg" width="32" height="32" alt="C#" decoding="async"><span class="skill-name" aria-hidden="true">C#</span></span>
+          <!-- <span class="skill-item" title="PHP"><img src="assets/img/skills/php.svg" width="32" height="32" alt="PHP" decoding="async"><span class="skill-name" aria-hidden="true">PHP</span></span> -->
+          <span class="skill-item" title="FastAPI"><img src="assets/img/skills/fastapi.svg" width="32" height="32" alt="FastAPI" decoding="async"><span class="skill-name" aria-hidden="true">FastAPI</span></span>
+          <span class="skill-item" title="React"><img src="assets/img/skills/react.svg" width="32" height="32" alt="React" decoding="async"><span class="skill-name" aria-hidden="true">React</span></span>
+          <span class="skill-item" title="Vue.js"><img src="assets/img/skills/vuejs.svg" width="32" height="32" alt="Vue.js" decoding="async"><span class="skill-name" aria-hidden="true">Vue.js</span></span>
+          <span class="skill-item" title=".NET"><img src="assets/img/skills/dotnet.svg" width="32" height="32" alt=".NET" decoding="async"><span class="skill-name" aria-hidden="true">.NET</span></span>
+          <span class="skill-item" title="Laravel"><img src="assets/img/skills/laravel.svg" width="32" height="32" alt="Laravel" decoding="async"><span class="skill-name" aria-hidden="true">Laravel</span></span>
+          <span class="skill-item" title="LangGraph"><img class="skill-monochrome" src="assets/img/skills/langgraph.svg" width="32" height="32" alt="LangGraph" decoding="async"><span class="skill-name" aria-hidden="true">LangGraph</span></span>
+          <span class="skill-item" title="Databricks"><img class="skill-monochrome" src="assets/img/skills/databricks.svg" width="32" height="32" alt="Databricks" decoding="async"><span class="skill-name" aria-hidden="true">Databricks</span></span>
+          <span class="skill-item" title="Anthropic"><img class="skill-monochrome" src="assets/img/skills/anthropic.svg" width="32" height="32" alt="Anthropic" decoding="async"><span class="skill-name" aria-hidden="true">Anthropic</span></span>
+          <span class="skill-item" title="OpenAI"><img class="skill-monochrome" src="assets/img/skills/openai.svg" width="32" height="32" alt="OpenAI" decoding="async"><span class="skill-name" aria-hidden="true">OpenAI</span></span>
+          <span class="skill-item" title="Gemini"><img class="skill-monochrome" src="assets/img/skills/gemini.svg" width="32" height="32" alt="Gemini" decoding="async"><span class="skill-name" aria-hidden="true">Gemini</span></span>
+          <span class="skill-item" title="Perplexity"><img class="skill-monochrome" src="assets/img/skills/perplexity.svg" width="32" height="32" alt="Perplexity" decoding="async"><span class="skill-name" aria-hidden="true">Perplexity</span></span>
+          <span class="skill-item" title="Hugging Face"><img class="skill-monochrome" src="assets/img/skills/huggingface.svg" width="32" height="32" alt="Hugging Face" decoding="async"><span class="skill-name" aria-hidden="true">Hugging Face</span></span>
+          <span class="skill-item" title="OpenCV"><img class="skill-monochrome" src="assets/img/skills/opencv.svg" width="32" height="32" alt="OpenCV" decoding="async"><span class="skill-name" aria-hidden="true">OpenCV</span></span>
+          <span class="skill-item" title="RAG"><img class="skill-monochrome" src="assets/img/skills/rag.svg" width="32" height="32" alt="RAG" decoding="async"><span class="skill-name" aria-hidden="true">RAG</span></span>
+          <!-- <span class="skill-item" title="Text-to-SQL"><img class="skill-monochrome" src="assets/img/skills/text-to-sql.svg" width="32" height="32" alt="Text-to-SQL" decoding="async"><span class="skill-name" aria-hidden="true">Text-to-SQL</span></span> -->
+          <span class="skill-item" title="MCP"><img class="skill-monochrome" src="assets/img/skills/mcp.svg" width="32" height="32" alt="MCP" decoding="async"><span class="skill-name" aria-hidden="true">MCP</span></span>
+          <span class="skill-item" title="Docker"><img src="assets/img/skills/docker.svg" width="32" height="32" alt="Docker" decoding="async"><span class="skill-name" aria-hidden="true">Docker</span></span>
+          <span class="skill-item" title="Kubernetes"><img src="assets/img/skills/kubernetes.svg" width="32" height="32" alt="Kubernetes" decoding="async"><span class="skill-name" aria-hidden="true">Kubernetes</span></span>
+          <span class="skill-item" title="Git"><img src="assets/img/skills/git.svg" width="32" height="32" alt="Git" decoding="async"><span class="skill-name" aria-hidden="true">Git</span></span>
+          <span class="skill-item" title="MySQL"><img src="assets/img/skills/mysql.svg" width="32" height="32" alt="MySQL" decoding="async"><span class="skill-name" aria-hidden="true">MySQL</span></span>
+          <span class="skill-item" title="MSSQL"><img src="assets/img/skills/mssql.svg" width="32" height="32" alt="MSSQL" decoding="async"><span class="skill-name" aria-hidden="true">MSSQL</span></span>
+          <span class="skill-item" title="PostgreSQL"><img src="assets/img/skills/postgresql.svg" width="32" height="32" alt="PostgreSQL" decoding="async"><span class="skill-name" aria-hidden="true">PostgreSQL</span></span>
+          <span class="skill-item" title="OracleDB"><img src="assets/img/skills/oracle-database.svg" width="32" height="32" alt="Oracle Database" decoding="async"><span class="skill-name" aria-hidden="true">Oracle Database</span></span>
+          <span class="skill-item" title="Redis"><img src="assets/img/skills/redis.svg" width="32" height="32" alt="Redis" decoding="async"><span class="skill-name" aria-hidden="true">Redis</span></span>
+          <span class="skill-item" title="ChromaDB"><img src="assets/img/skills/chromadb.svg" width="32" height="32" alt="ChromaDB" decoding="async"><span class="skill-name" aria-hidden="true">ChromaDB</span></span>
+          <span class="skill-item" title="Spotfire"><img src="assets/img/skills/spotfire.svg" width="32" height="32" alt="Spotfire" decoding="async"><span class="skill-name" aria-hidden="true">Spotfire</span></span>
+          <span class="skill-item" title="Power BI"><img src="assets/img/skills/powerbi.svg" width="32" height="32" alt="Power BI" decoding="async"><span class="skill-name" aria-hidden="true">Power BI</span></span>
+          <span class="skill-item" title="OR-Tools"><img src="assets/img/skills/or-tools.png" width="32" height="32" alt="Google OR-Tools / CP-SAT" decoding="async"><span class="skill-name" aria-hidden="true">Google OR-Tools / CP-SAT</span></span>
+        </div>
+      </div>
+        </div>
+      <!-- <button type="button" class="skill-pause" aria-label="Pause skill banner" aria-pressed="false"><svg class="skill-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="skill-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg></button> -->
       </div>
     </div>
     <div id="detail">
@@ -71,8 +138,8 @@
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/portfolio.js"></script>
   <script src="assets/js/hero-typing.js"></script>
-  <script src="assets/js/orbit.js"></script>
-  <script type="module" src="assets/js/orbit-3d.js"></script>
-  <script src="assets/js/horizontal-resume.js"></script>
+  <script type="module" src="assets/js/lanyard.js"></script>
+  <script src="assets/js/resume.js"></script>
+  <script src="assets/js/skill-banner.js"></script>
 </body>
 </html>

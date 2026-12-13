@@ -120,7 +120,7 @@ html[data-theme=dark] {
   --syntax-string: #ce9178;
   --syntax-plain: #ecefe4;
 }
-.hero-copy:has(.code-headline) {top: 32%;}
+.hero-copy:has(.code-headline) {top: 28%;}
 h1.code-headline {
   font-family: var(--font-name);
   font-size: clamp(28px, 3.2vw, 56px);
@@ -144,7 +144,7 @@ h1.code-headline {
   vertical-align: -.08em;
 }
 @media (max-width: 700px) {
-  .hero-copy:has(.code-headline) {top: 145px;}
+  .hero-copy:has(.code-headline) {top: 125px;}
   h1.code-headline {font-size: clamp(20px, 5.8vw, 36px); margin-bottom: 24px;}
   .hero-copy .hero-description {max-width: none;}
 }
@@ -573,3 +573,169 @@ h1.code-headline {
   .chapter-group {min-width: 0; width: 100%; flex-wrap: wrap; justify-content: center; gap: 16px;}
   .chapter-group+ .chapter-group {display: none;}
 }
+
+/* A locally hosted skill-icon marquee, with one accessible copy of the list. */
+.skill-strip {padding-block: 12px; background: var(--bg); color: var(--text);}
+.skill-container {display: flex; align-items: center; gap: 28px; width: 82%; min-width: 0; margin-inline: auto;}
+.skill-label {flex: 0 0 auto; color: var(--accent); font: 11px var(--font-name); letter-spacing: .12em; white-space: nowrap;}
+.skill-viewport {flex: 1 1 0; min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);}
+.skill-strip .chapter-marquee {animation-duration: 40s;}
+.skill-strip .chapter-group {gap: 28px; min-width: 0; padding-inline: 14px; justify-content: flex-start;}
+.skill-item {position: relative; flex: 0 0 64px; width: 64px; height: 62px; display: flex; align-items: center; justify-content: center; padding-bottom: 8px;}
+.skill-item img {display: block; width: 32px; height: 32px; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .2s,transform .2s,opacity .2s;}
+.skill-name {position: absolute; bottom: 0; left: 50%; transform: translate(-50%,4px); padding: 2px 6px; border-radius: 4px; background: var(--lime); color: #253b24; font: 9px/1.2 var(--font-body); letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s,transform .2s; z-index: 2;}
+html[data-theme=dark] .skill-item img {filter: grayscale(1) brightness(1.35);}
+.skill-item:hover img,html[data-theme=dark] .skill-item:hover img {filter: none; transform: translateY(-3px) scale(1.1); opacity: 1;}
+/* Only single-color marks become silhouettes; preserve lettering inside colored logos. */
+.skill-item img.skill-monochrome {filter: brightness(0);}
+html[data-theme=dark] .skill-item img.skill-monochrome,
+html[data-theme=dark] .skill-item:hover img.skill-monochrome {filter: brightness(0) invert(1);}
+.skill-item:hover .skill-name {opacity: 1; transform: translate(-50%,0);}
+.skill-strip.is-paused .chapter-marquee {animation-play-state: paused;}
+.skill-pause {position: static; flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--text); cursor: pointer;}
+.skill-pause svg {width: 17px; height: 17px; grid-area: 1/1; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;}
+.skill-play-icon {display: none;}
+.is-paused .skill-pause-icon {display: none;}
+.is-paused .skill-play-icon {display: block;}
+.skill-pause:focus-visible {outline-color: var(--accent); outline-offset: 3px;}
+@media (max-width: 700px) {
+  .skill-container {width: 86%; gap: 12px;}
+  .skill-label {font-size: 9px;}
+  .skill-strip .chapter-group {gap: 20px; padding-inline: 10px;}
+  .skill-item {flex-basis: 56px; width: 56px; height: 56px;}
+  .skill-item img {width: 28px; height: 28px;}
+  .skill-pause {right: 10px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-container {align-items: flex-start;}
+  .skill-label {padding-top: 25px;}
+  .skill-viewport {mask-image: none;}
+  .skill-strip .chapter-group {justify-content: center; gap: 12px; padding-inline: 0;}
+  .skill-strip .skill-pause {display: none;}
+}
+
+/* Pointer-driven position replaces autoplay without snapping when a drag ends. */
+.skill-strip.is-draggable {cursor: grab; touch-action: pan-y; user-select: none;}
+.skill-strip.is-draggable .chapter-marquee {animation: none;}
+.skill-strip.is-dragging {cursor: grabbing;}
+.skill-strip.is-dragging .skill-name {opacity: 0;}
+.skill-strip .skill-item img {-webkit-user-drag: none;}
+.skill-strip:focus-visible {outline: 2px solid var(--accent); outline-offset: -4px;}
+
+/* Resume uses a full-width chronological journal; Work retains its split layout. */
+#resume.resume-readable {padding: 76px 9% 96px; overflow: clip; background: var(--panel);}
+.resume-reading-shell {position: relative; z-index: 1; max-width: 1240px; margin-inline: auto;}
+.resume-reading-heading .chapter-marker {margin-bottom: 38px;}
+.resume-reading-heading h2 {max-width: 860px; font: 500 clamp(36px,4.5vw,68px)/1.06 var(--font-body); letter-spacing: -.05em; margin: 0 0 20px;}
+.resume-reading-heading h2 br {display: none;}
+.resume-reading-heading h2 br::after {content: ' ';}
+.resume-reading-heading .lede {max-width: 640px; margin: 0 0 36px; font-size: 17px; line-height: 1.6; color: var(--muted);}
+.resume-jump-nav {position: sticky; top: 97px; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 12px 0; margin: 0 0 40px; border-block: 1px solid var(--line); background: var(--panel);}
+.resume-jump-nav a {padding: 10px 18px; border-radius: 6px; color: var(--muted); font-size: 14px; transition: background .2s,color .2s;}
+.resume-jump-nav a:hover,.resume-jump-nav a:focus-visible {background: var(--bg); color: var(--text);}
+.resume-jump-nav a[aria-current=location] {background: var(--text); color: var(--bg);}
+.resume-reading-hint {margin: 0 0 0 auto; font: 9px/1.5 var(--font-name); letter-spacing: .08em; color: var(--muted);}
+.resume-reading-grid {display: grid; gap: 64px; min-width: 0;}
+.resume-readable .resume-group {min-width: 0; margin: 0; scroll-margin-top: 185px;}
+.resume-readable .resume-group>h3 {display: flex; align-items: baseline; gap: 12px; margin: 0 0 30px; padding: 0; border: 0; font: 600 23px var(--font-body); letter-spacing: -.025em; text-transform: none;}
+.resume-entry-count {font: 11px var(--font-name); color: var(--muted);}
+.resume-readable .entry {position: relative; display: grid; grid-template-columns: 180px minmax(0,1fr); gap: 38px; margin: 0; padding: 0 0 40px; border: 0; background: none;}
+.resume-readable .entry:last-child {padding-bottom: 0;}
+.resume-date-column {position: relative; padding: 6px 26px 0 0;}
+.resume-experience .resume-date-column::before {content: ''; position: absolute; right: 0; top: 11px; bottom: -51px; width: 1px; background: var(--line);}
+.resume-experience .entry:last-child .resume-date-column::before {bottom: 0;}
+.resume-experience .resume-date-column::after {content: ''; position: absolute; right: -4px; top: 10px; width: 9px; height: 9px; border: 1px solid var(--muted); border-radius: 50%; background: var(--panel);}
+.resume-experience .resume-current .resume-date-column::after {background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent);}
+.resume-readable .entry time {display: block; margin: 0 0 12px; font: 11px/1.7 var(--font-name); color: var(--muted);}
+.resume-entry-body {min-width: 0; padding: 0 0 32px; border-bottom: 1px solid var(--line);}
+.resume-experience .entry:last-child .resume-entry-body {border-bottom: 0; padding-bottom: 0;}
+.resume-readable .entry h4 {font: 600 clamp(22px,2.2vw,31px)/1.25 var(--font-body); letter-spacing: -.025em; color: var(--text); margin: 0 0 10px; overflow-wrap: anywhere;}
+.resume-readable .entry .resume-organization {font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--accent); margin: 0 0 20px;}
+.resume-readable .entry p,.resume-achievements {font-size: 16px; line-height: 1.7; color: var(--muted); margin: 0 0 20px; max-width: 760px;}
+.resume-achievements {padding-left: 18px;}
+.resume-achievements li {padding-left: 4px; margin: 0 0 8px;}
+.resume-achievements li::marker {color: var(--accent);}
+.resume-readable .entry .tags {display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; border: 0;}
+.resume-readable .entry .tags span {font: 11px/1.5 var(--font-body); padding: 4px 9px; border: 0; border-radius: 4px; background: var(--bg); color: var(--muted);}
+.resume-current-label {display: inline-block; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--accent); font: 9px/1.4 var(--font-name);}
+.resume-readable .resume-education {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; padding: 36px 0 0; border-top: 1px solid var(--line);}
+.resume-readable .resume-education>h3 {grid-column: 1/-1; margin-bottom: 4px;}
+.resume-readable .resume-education .entry {display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--bg); border-top: 2px solid var(--accent);}
+.resume-education .resume-date-column {padding: 0;}
+.resume-education .resume-entry-body {display: flex; flex-direction: column; flex: 1; border: 0; padding: 0;}
+.resume-readable .resume-education .entry h4 {font-size: 21px; line-height: 1.3;}
+.resume-readable .resume-education .entry p {font-size: 14px; line-height: 1.65;}
+.resume-readable .resume-education .entry .resume-organization {font-size: 14px; margin-bottom: 14px;}
+.resume-readable .resume-education .entry .tags {margin-top: auto; padding-top: 16px;}
+.resume-readable .resume-education .entry .tags span {font-size: 10px; background: var(--panel);}
+.resume-reading-entry.resume-in-view {animation: resume-arrive .45s ease-out both; animation-delay: var(--resume-delay,0ms);}
+@keyframes resume-arrive {from {transform: translateY(12px);} to {transform: none;}}
+#resume.resume-readable>.section-watermark {left: auto; right: -2%; top: 90px; font-size: clamp(140px,21vw,300px); opacity: .025;}
+@media (max-width: 1100px) {
+  .resume-readable .entry {grid-template-columns: 145px minmax(0,1fr); gap: 28px;}
+  .resume-readable .resume-education {gap: 14px;}
+  .resume-readable .resume-education .entry {padding: 18px;}
+}
+@media (max-width: 800px) {
+  #resume.resume-readable {padding: 55px 7% 64px;}
+  .resume-readable .entry {grid-template-columns: minmax(0,1fr); gap: 4px; padding-left: 22px; padding-bottom: 30px;}
+  .resume-date-column {padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px;}
+  .resume-experience .resume-date-column::before {left: -18px; right: auto; top: 8px; bottom: auto; height: 1px;}
+  .resume-experience .resume-date-column::after {left: -22px; right: auto; top: 5px;}
+  .resume-experience .entry::before {content: ''; position: absolute; left: 4px; top: 8px; bottom: -8px; width: 1px; background: var(--line);}
+  .resume-experience .entry:last-child::before {bottom: 30px;}
+  .resume-readable .entry h4 {font-size: 23px;}
+  .resume-readable .resume-education {grid-template-columns: minmax(0,1fr); gap: 16px;}
+  .resume-reading-hint {display: none;}
+  .resume-reading-heading h2 {font-size: clamp(34px,6vw,46px);}
+}
+@media (max-width: 700px) {.resume-jump-nav {top: 79px;}}
+@media (prefers-reduced-motion: reduce) {.resume-jump-nav {position: static;}}
+@media print {
+  #resume.resume-readable {padding: 30px 0; overflow: visible;}
+  .resume-jump-nav {display: none;}
+  .resume-reading-entry {break-inside: avoid; animation: none!important;}
+  .resume-readable .resume-education {grid-template-columns: minmax(0,1fr);}
+}
+
+/* A physical portrait badge replaces the orbital hero. */
+.lanyard-scene {position: absolute; top: 98px; bottom: 76px; right: 2%; width: 43%; perspective: 1100px; isolation: isolate;}
+.lanyard-rope {position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none;}
+.lanyard-rope path {fill: none; stroke-linecap: butt; stroke-linejoin: round;}
+.lanyard-rope-shadow {stroke: #14271a; stroke-width: 28px;}
+.lanyard-rope-band {stroke: #a9ca74; stroke-width: 24px;}
+.lanyard-rope-stitch {stroke: #d7e9bb; stroke-width: 1px; stroke-dasharray: 3 5; opacity: .7;}
+.lanyard-card {position: absolute; left: 50%; top: 28%; width: var(--lanyard-card-width,230px); transform: translateX(-50%) rotate(-5deg); transform-origin: 50% -26px; padding: 0; border: 0; border-radius: 16px; background: #eff0e5; color: #253127; box-shadow: 0 22px 45px #0003,0 2px 4px #0004; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transform-style: preserve-3d; transition: box-shadow .2s;}
+.lanyard-card-face {position: relative; display: block; overflow: hidden; border-radius: inherit; border: 1px solid #ffffff80; background: #eff0e5;}
+.lanyard-card-face::after {content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(120deg,#fff3,transparent 32%,transparent 70%,#fff2); box-shadow: inset 0 0 0 3px #ffffff22;}
+.lanyard-card-top {display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; font: 8px var(--font-name); letter-spacing: .08em;}
+.lanyard-card img {display: block; width: calc(100% - 16px); margin-inline: 8px; aspect-ratio: 1/1.1; height: auto; object-fit: cover; object-position: 50% 35%; border-radius: 8px; pointer-events: none; -webkit-user-drag: none;}
+.lanyard-card-caption {display: block; padding: 14px; text-align: left;}
+.lanyard-card-caption strong {display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 600 clamp(17px,1.5vw,22px)/1.2 var(--font-body); letter-spacing: -.035em;}
+.lanyard-card-caption>span {display: block; margin-top: 7px; font: 8px var(--font-name); letter-spacing: .08em; color: #5c675a;}
+.lanyard-clip {position: absolute; z-index: 2; left: 50%; top: -31px; width: 22px; height: 39px; transform: translateX(-50%); border: 4px solid #52595a; border-radius: 7px 7px 9px 9px; background: linear-gradient(90deg,#222b2c,#9ba3a0 40%,#394342 75%); box-shadow: inset 0 0 0 2px #161d1c,1px 2px 3px #0005;}
+.lanyard-clip>span {position: absolute; top: -12px; left: -7px; width: 28px; height: 17px; border: 4px solid #353d3d; border-top-color: #707978; border-radius: 5px; background: #a9ca74;}
+.lanyard-help {position: absolute; bottom: 12px; left: 0; width: 100%; min-height: 18px; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; color: var(--muted); font: 9px/1 var(--font-name); letter-spacing: .12em; white-space: nowrap; pointer-events: none;}
+.lanyard-help>span:not(.sr-only) {display: inline-flex; align-items: center; font-size: 16px; line-height: 1; color: var(--accent);}
+.lanyard-card:hover,.lanyard-card:focus-visible {box-shadow: 0 28px 55px #0004,0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent);}
+.lanyard-scene.is-dragging .lanyard-card {cursor: grabbing;}
+.lanyard-scene.is-dragging .lanyard-help {opacity: .35;}
+@media (max-width: 700px) {
+  #home:has(.lanyard-scene) {height: auto;}
+  .hero-stage:has(.lanyard-scene) {position: relative; height: auto; min-height: 100svh; padding-bottom: 24px;}
+  .hero-stage:has(.lanyard-scene) .hero-copy {position: relative; top: auto; left: auto; right: auto; margin: 0; padding: 125px 7% 0;}
+  .lanyard-scene {position: relative; top: auto; bottom: auto; right: auto; width: 100%; height: 600px; margin-top: 24px;}
+  .hero-stage:has(.lanyard-scene) .hero-bottom {position: relative; bottom: auto; left: auto; right: auto; width: 86%; margin: 12px auto 0;}
+  .lanyard-card-top,.lanyard-card-caption strong,.lanyard-card-caption>span {white-space: nowrap;}
+  .lanyard-card-caption strong {font-size: 18px;}
+  .lanyard-card-top {padding-block: 9px;}
+  .lanyard-help {bottom: 24px; font-size: 8px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #home:has(.lanyard-scene) {height: auto;}
+  .lanyard-card {transition: none;}
+}
+@media print {.lanyard-scene {display: none;}}
+
+.lanyard-logo-panel {display: grid; place-items: center; width: calc(100% - 16px); margin-inline: 8px; aspect-ratio: 1/1.1; border-radius: 8px; background: radial-gradient(ellipse at 50% 45%,#344a30,transparent 72%),#182419;}
+.lanyard-card .lanyard-logo-panel img {width: 74%; height: auto; margin: 0; aspect-ratio: auto; object-fit: contain; border-radius: 0; filter: invert(1);}
